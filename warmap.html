@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>War Map</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0d;--panel:#14161a;--tab:#0f1114;--border:#262a30;--line:#1f2227;--ink:#f2f4f7;--muted:#9299a3;--accent:#3ea6ff;--up:#3ccf6a;--down:#ff5d55;--r:18px}
+*{box-sizing:border-box}html{scrollbar-color:#2e333a transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Inter,Roboto,system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 420px at 50% -140px,#3ccf6a1c,transparent 70%),radial-gradient(640px 380px at 100% -80px,#ff5d5512,transparent 70%),var(--bg);background-repeat:no-repeat}
+main{max-width:1320px;margin:0 auto;padding:28px 20px 56px}
+.kick{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up);flex:none}
+h1{font-size:clamp(24px,3.2vw,40px);font-weight:700;text-align:center;margin:8px 0 26px;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+h1 b{font-weight:700;background:linear-gradient(90deg,#ffb1ab,#ff5d55);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;background:linear-gradient(90deg,#a8f0bd,#3ccf6a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.card{background:linear-gradient(180deg,#181b20,var(--panel));border:1px solid var(--border);border-radius:var(--r);box-shadow:0 1px 0 #ffffff0a inset,0 18px 40px -24px #000c}
+.panel{overflow:hidden}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);background:var(--tab);border-bottom:1px solid var(--border)}
+.tiles>div{padding:18px 12px;text-align:center;border-left:1px solid var(--border)}
+.tiles>div:first-child{border-left:0}
+.lab{color:var(--muted);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase}
+.val{font-size:clamp(24px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:12.5px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tiles>div:nth-child(3){border-left:0}.tiles>div:nth-child(n+3){border-top:1px solid var(--border)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 18px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:#ffffff05;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{color:var(--ink);border-color:#3a3f47}
+.chip.on{background:#ffffff14;border-color:#ffffff38;color:var(--ink)}.chip i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.seg{display:flex;border:1px solid var(--border);border-radius:999px;padding:2px;background:#ffffff05}
+.seg button{background:transparent;border:0;border-radius:999px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:500;padding:5px 12px;cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}.seg button.on{background:#ffffff1a;color:var(--ink)}
+.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chartwrap{position:relative;padding:14px 10px 4px 10px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tick{fill:var(--muted);font-size:12px}.zl{font-size:12px;font-weight:500}.side{fill:var(--muted);font-size:11px;font-weight:600;letter-spacing:.16em}
+.gapl{fill:var(--muted);font-size:11.5px;font-weight:500}
+.avg{filter:drop-shadow(0 0 6px #3ea6ff88)}
+.tip{position:absolute;pointer-events:none;background:#1d2026f2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #3a3f47;border-radius:14px;padding:10px 14px;display:none;box-shadow:0 12px 32px #000a;min-width:170px;z-index:2}
+.tip .d{font-weight:600;font-size:13px}.tip .n{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.tip .s{color:var(--muted);font-size:12.5px;margin-top:3px;display:flex;align-items:center;gap:7px}.tip .s i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hint{color:var(--muted);font-size:12px;text-align:center;padding:2px 16px 14px;opacity:.8}
+.row{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;margin-top:16px}.row>.card{min-width:0}
+@media (max-width:980px){.row{grid-template-columns:1fr}}
+.card{padding:18px 20px}
+.card h2{font-size:11.5px;font-weight:600;color:var(--muted);margin:0 0 12px;text-transform:uppercase;letter-spacing:.09em;line-height:1.5}
+.card h2+*{margin-bottom:20px}.card>*:last-child{margin-bottom:0}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.mname{font-size:13px;font-weight:600;margin-bottom:6px}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.cell{aspect-ratio:1.5;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1px solid transparent}
+.cell.none{border-color:var(--border);color:#5d646e;font-weight:500}.cell.fut{color:#3d434b;font-weight:500}
+.cell.u{background:#8d929a;color:#16181c}.cell.today{outline:2px solid var(--accent);outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12px;margin-top:16px}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.srow{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.srow .nm{display:flex;align-items:center;gap:8px;white-space:nowrap}.srow .nm i{width:11px;height:11px;border-radius:3px;flex:none}
+.srow .trk{height:8px;background:#ffffff0d;border-radius:4px;overflow:hidden}.srow .trk b{display:block;height:100%;border-radius:4px}
+.srow .ct{text-align:right;font-weight:600}
+.wrow{display:grid;grid-template-columns:38px 1fr 96px;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.wrow .dv{position:relative;height:8px;background:#ffffff0d;border-radius:4px}
+.wrow .dv::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#ffffff40}
+.wrow .dv b{position:absolute;top:0;bottom:0;border-radius:4px}
+.wrow .tx{text-align:right;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin:22px auto 0;max-width:760px;opacity:.8}
+</style></head><body><main>
+<div class="kick"><i></i><span id="kick">War Map</span></div>
+<h1><em>Discipline</em> above the line, <b>rest</b> below</h1>
+<section class="panel">
+  <div class="tiles" id="tiles"></div>
+  <div class="controls"><div class="chips" id="chips"></div><div class="seg" id="range"></div></div>
+  <div class="chartwrap" id="wrap"><svg id="chart" role="img" aria-label="Each day plotted on discipline and rest zones"></svg><div class="tip" id="tip"></div></div>
+  <div class="hint">Each dot is a day, coloured as on the war map. The blue line is the 7-day average. Hatched stretches are untracked days.</div>
+</section>
+<div class="row">
+  <section class="card"><h2>War map</h2><div class="months" id="cal"></div><div class="key" id="key"></div></section>
+  <section class="card"><h2>Days by shade</h2><div id="shades"></div><h2>Average by weekday</h2><div id="wk"></div></section>
+</div>
+<div class="foot" id="foot"></div>
+</main>
+<script>
+const D={"days": {"2026-08-17": "G1", "2026-08-18": "G2", "2026-08-19": "G2", "2026-08-20": "G3", "2026-08-21": "G2", "2026-08-22": "R1", "2026-08-23": "G3", "2026-08-24": "G2", "2026-08-25": "G2", "2026-08-26": "G2", "2026-08-27": "R3", "2026-08-28": "G2", "2026-08-29": "G2", "2026-08-30": "R1", "2026-08-31": "R2", "2026-09-01": "G2", "2026-09-02": "G2", "2026-09-03": "G2", "2026-09-04": "U", "2026-09-05": "U", "2026-09-06": "U", "2026-09-07": "U", "2026-09-08": "R3", "2026-09-09": "U", "2026-09-10": "U", "2026-09-11": "U", "2026-09-12": "U", "2026-09-13": "U", "2026-09-14": "U", "2026-09-15": "U", "2026-09-16": "U", "2026-09-17": "G3", "2026-09-18": "U", "2026-09-19": "U", "2026-09-20": "U", "2026-09-21": "U", "2026-09-22": "U", "2026-09-23": "U", "2026-09-24": "U", "2026-09-25": "U", "2026-09-26": "U", "2026-09-27": "U", "2026-09-28": "G3", "2026-09-29": "G3", "2026-09-30": "R1", "2026-10-01": "G2", "2026-10-02": "G3", "2026-10-03": "G3", "2026-10-04": "G1", "2026-10-05": "G2", "2026-10-06": "G2", "2026-10-07": "G3", "2026-10-08": "G3", "2026-10-09": "R1", "2026-10-10": "G1", "2026-10-11": "G1", "2026-10-12": "R1", "2026-10-13": "R1", "2026-10-14": "G3", "2026-10-15": "G3", "2026-10-16": "R3", "2026-10-17": "G3", "2026-10-18": "R1", "2026-10-19": "G1", "2026-10-20": "G1", "2026-10-21": "G2", "2026-10-22": "R3", "2026-10-23": "G3", "2026-10-24": "R1", "2026-10-25": "R3", "2026-10-26": "G3", "2026-10-27": "G3", "2026-10-28": "G3", "2026-10-29": "U", "2026-10-30": "U", "2026-10-31": "U", "2026-11-01": "U", "2026-11-02": "U", "2026-11-03": "U", "2026-11-04": "R1", "2026-11-05": "G3", "2026-11-06": "G3", "2026-11-07": "U", "2026-11-08": "U", "2026-11-09": "U", "2026-11-10": "G3", "2026-11-11": "U", "2026-11-12": "U", "2026-11-13": "U", "2026-11-14": "U", "2026-11-15": "U", "2026-11-16": "U", "2026-11-17": "U", "2026-11-18": "U", "2026-11-19": "U", "2026-11-20": "U", "2026-11-21": "U", "2026-11-22": "U", "2026-11-23": "U", "2026-11-24": "U", "2026-11-25": "U", "2026-11-26": "U", "2026-11-27": "U", "2026-11-28": "U", "2026-11-29": "U", "2026-11-30": "U", "2026-12-01": "U", "2026-12-02": "U", "2026-12-03": "U", "2026-12-04": "U", "2026-12-05": "U", "2026-12-06": "U", "2026-12-07": "U", "2026-12-08": "U", "2026-12-09": "U", "2026-12-10": "U", "2026-12-11": "U"}, "zones": {"G1": 6, "G2": 4, "G3": 2, "R1": 2, "R2": 4, "R3": 6}, "start": "2026-08-17", "synced": "12 Dec 2026", "today": "2026-12-12", "built": "12 Dec 2026, 21:29"};
+const SH={G1:{c:'#00ff00',n:'Lightest green'},G2:{c:'#00de0c',n:'Middle green'},G3:{c:'#33b500',n:'Dark green'},
+          R1:{c:'#ff0000',n:'Light red'},R2:{c:'#de0000',n:'Middle red'},R3:{c:'#a60000',n:'Dark red'}};
+const ORDER=['G1','G2','G3','R1','R2','R3'];
+const $=id=>document.getElementById(id);
+const pd=s=>new Date(s+'T00:00:00Z'), iso=d=>d.toISOString().slice(0,10), addD=(d,n)=>new Date(d.getTime()+n*864e5);
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o));
+const val=c=>(c[0]==='G'?1:-1)*((D.zones[c]||1)-1);
+const zoneTxt=v=>{const z=Math.abs(v)+1,t=Number.isInteger(z)?z:z.toFixed(1);return Math.abs(v)<.05?'Balanced · zone 1':(v>0?'Discipline':'Rest')+' · zone '+t};
+const sideCol=v=>v>0?'var(--up)':v<0?'var(--down)':'var(--ink)';
+
+// One entry per day from the first tracked day to today
+const start=pd(D.start||D.today), today=pd(D.today), all=[];
+for(let d=start;d<=today;d=addD(d,1)){const k=iso(d),c=D.days[k],tr=c&&c!=='U';all.push({k,d,c:tr?c:null,v:tr?val(c):null,a:null})}
+all.forEach((e,i)=>{if(e.v==null)return;const w=all.slice(Math.max(0,i-6),i+1).filter(x=>x.v!=null);if(w.length>=3)e.a=w.reduce((s,x)=>s+x.v,0)/w.length});
+const past=all.filter(e=>e.k<D.today||e.c), tracked=all.filter(e=>e.c);
+const greens=tracked.filter(e=>e.c[0]==='G').length, reds=tracked.length-greens;
+const mean=tracked.length?tracked.reduce((s,e)=>s+e.v,0)/tracked.length:0;
+const last=tracked[tracked.length-1];
+
+// Stat tiles
+(function(){
+  const ago=last?Math.round((today-last.d)/864e5):null;
+  const t=[
+    ['Tracked days',tracked.length,`of ${past.length} since ${fmt(start,{day:'numeric',month:'short'})} · ${past.length?Math.round(tracked.length/past.length*100):0}%`],
+    ['Green days',tracked.length?Math.round(greens/tracked.length*100)+'%':'–',`${greens} green · ${reds} red`],
+    ['Average day',tracked.length?`<span style="color:${sideCol(mean)}">Zone ${(Math.abs(mean)+1).toFixed(1)}</span>`:'–',tracked.length?(mean>0?'discipline side':'rest side')+', all tracked days':'no days yet'],
+    ['Last logged',last?fmt(last.d,{day:'numeric',month:'short'}):'–',ago==null?'':ago===0?'today':ago===1?'yesterday':ago+' days ago']];
+  $('tiles').innerHTML=t.map(x=>`<div><div class="lab">${x[0]}</div><div class="val">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join('');
+  $('kick').textContent='War Map · '+fmt(start,{month:'short',year:'numeric'})+' to '+fmt(today,{month:'short',year:'numeric'});
+})();
+
+// Chart
+const st={range:'all',day:true,avg:true};
+const NS='http://www.w3.org/2000/svg';
+function smooth(p){
+  if(p.length<3)return 'M'+p.map(q=>q.join(',')).join('L');
+  let d='M'+p[0];
+  for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+    d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6},${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6},${c}`}
+  return d}
+function draw(){
+  const days=st.range==='all'?all:all.slice(-st.range), n=days.length;
+  const W=1200,H=560,L=74,R=12,T=18,B=34,pw=W-L-R,ph=H-T-B,u=ph/13,cw=pw/n;
+  const y=v=>T+(6.5-v)*u, x=i=>L+(i+.5)*cw;
+  let s=`<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#0e1013" opacity=".38"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff" stroke-opacity=".07" stroke-width="2.5"/></pattern>
+    <clipPath id="plot"><rect x="${L}" y="${T}" width="${pw}" height="${ph}" rx="10"/></clipPath></defs><g clip-path="url(#plot)">`;
+  for(let k=-6;k<=6;k++){const z=Math.abs(k)+1;
+    const f=z<=2?`rgba(60,207,106,${z===1?.13:.07})`:`rgba(255,93,85,${[.05,.09,.13,.18,.24][z-3]})`;
+    s+=`<rect x="${L}" y="${y(k+.5)}" width="${pw}" height="${u+.5}" fill="${f}"/>`}
+  // untracked stretches
+  for(let i=0;i<n;){if(days[i].c||days[i].k>=D.today){i++;continue}let j=i;while(j<n&&!days[j].c&&days[j].k<D.today)j++;
+    const w=(j-i)*cw;s+=`<rect x="${L+i*cw}" y="${T}" width="${w}" height="${ph}" fill="url(#hatch)"/>`;
+    if(w>64)s+=`<text class="gapl" x="${L+i*cw+w/2}" y="${y(0)-8}" text-anchor="middle">${w>130?'untracked · ':''}${j-i} days</text>`;i=j}
+  s+='</g>';
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(1.5)}" y2="${y(1.5)}" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><line x1="${L}" x2="${W-R}" y1="${y(-1.5)}" y2="${y(-1.5)}" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="5 6"/>`;
+  for(let k=-6;k<=6;k++){const z=Math.abs(k)+1;s+=`<text class="zl" x="${L-10}" y="${y(k)+4}" text-anchor="end" fill="${z<=2?'#7fdb9a':'#9299a3'}">Zone ${z}</text>`}
+  s+=`<text class="side" x="${L+12}" y="${T+20}">DISCIPLINE</text><text class="side" x="${L+12}" y="${H-B-10}">REST</text>`;
+  // x axis
+  const step=n>75?0:n>40?14:7;
+  days.forEach((e,i)=>{const dom=e.d.getUTCDate();
+    if(dom===1&&i>0)s+=`<line x1="${L+i*cw}" x2="${L+i*cw}" y1="${T}" y2="${T+ph}" stroke="#fff" stroke-opacity=".10"/>`;
+    if(step?((n-1-i)%step===0):(dom===1||i===0&&days.length>1&&dom<24))
+      s+=`<text class="tick" x="${step?x(i):L+i*cw+4}" y="${H-10}" text-anchor="${step?'middle':'start'}">${fmt(e.d,step?{day:'numeric',month:'short'}:{month:'short'})}</text>`});
+  // daily line and dots
+  if(st.day){
+    for(let i=0;i<n-1;i++)if(days[i].c&&days[i+1].c)s+=`<line x1="${x(i)}" y1="${y(days[i].v)}" x2="${x(i+1)}" y2="${y(days[i+1].v)}" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"/>`;
+    const r=Math.max(3.2,Math.min(6,cw*.42));
+    days.forEach((e,i)=>{if(e.c)s+=`<circle cx="${x(i)}" cy="${y(e.v)}" r="${r}" fill="${SH[e.c].c}" stroke="#0a0b0d" stroke-width="1.5"/>`})}
+  // 7-day average
+  if(st.avg){let run=[];const flush=()=>{if(run.length>1)s+=`<path class="avg" d="${smooth(run)}" fill="none" stroke="#3ea6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      else if(run.length)s+=`<circle class="avg" cx="${run[0][0]}" cy="${run[0][1]}" r="3" fill="#3ea6ff"/>`;run=[]};
+    days.forEach((e,i)=>{if(e.a!=null)run.push([x(i),y(e.a)]);else flush()});flush()}
+  s+=`<line id="guide" y1="${T}" y2="${T+ph}" stroke="#fff" stroke-opacity=".5" style="display:none"/>`;
+  s+=`<rect id="hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  const svg=$('chart');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+  const hit=svg.querySelector('#hit'),guide=svg.querySelector('#guide'),tip=$('tip'),wrap=$('wrap');
+  const move=ev=>{const b=hit.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-b.left)/b.width*n))),e=days[i];
+    guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.style.display='';
+    let h=`<div class="d">${fmt(e.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div>`;
+    if(e.c)h+=`<div class="n" style="color:${sideCol(e.v)}">${zoneTxt(e.v)}</div><div class="s"><i style="background:${SH[e.c].c}"></i>${SH[e.c].n}</div>`;
+    else h+=`<div class="s">${e.k>=D.today?'Not logged yet':'Untracked'}</div>`;
+    if(e.a!=null)h+=`<div class="s"><i style="background:#3ea6ff;height:3px"></i>7-day average: ${zoneTxt(Math.round(e.a*10)/10).toLowerCase()}</div>`;
+    tip.innerHTML=h;tip.style.display='block';
+    const w=wrap.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let lx=ev.clientX-w.left+16,ty=ev.clientY-w.top+16;
+    if(lx+tw>w.width-8)lx=ev.clientX-w.left-tw-16;if(ty+th>w.height-8)ty=w.height-th-8;
+    tip.style.left=Math.max(4,lx)+'px';tip.style.top=Math.max(4,ty)+'px'};
+  hit.addEventListener('mousemove',move);hit.addEventListener('click',move);
+  hit.addEventListener('mouseleave',()=>{tip.style.display='none';guide.style.display='none'});
+}
+function controls(){
+  $('chips').innerHTML=`<button class="chip ${st.day?'on':''}" data-k="day"><i style="background:#fff"></i>Each day</button><button class="chip ${st.avg?'on':''}" data-k="avg"><i style="background:#3ea6ff"></i>7-day average</button>`;
+  $('range').innerHTML=[[30,'30 days'],[60,'60 days'],['all','All']].map(r=>`<button class="${st.range===r[0]?'on':''}" data-r="${r[0]}">${r[1]}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.k]=!st[b.dataset.k];controls();draw()});
+  $('range').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.range=b.dataset.r==='all'?'all':+b.dataset.r;controls();draw()});
+}
+controls();draw();
+
+// War map calendar (same 5-a-row layout as the sheet)
+(function(){
+  let h='';
+  for(let m=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth(),1));m<=today;m=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,1))){
+    const dim=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,0)).getUTCDate();
+    h+=`<div><div class="mname">${fmt(m,{month:'long'})}</div><div class="mgrid">`;
+    for(let d=1;d<=dim;d++){const k=iso(new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth(),d))),c=D.days[k];
+      let cls='cell',sty='',tt='Not logged';
+      if(c==='U'){cls+=' u';tt='Untracked'}
+      else if(c&&SH[c]){sty=`background:${SH[c].c};color:${c[0]==='G'?'#06210b':'#fff'}`;tt=SH[c].n+' · '+zoneTxt(val(c)).toLowerCase()}
+      else if(k>D.today){cls+=' fut';tt=''}else cls+=' none';
+      if(k===D.today)cls+=' today';
+      h+=`<div class="${cls}" style="${sty}" title="${tt}">${d}</div>`}
+    h+='</div></div>'}
+  $('cal').innerHTML=h;
+  $('key').innerHTML=ORDER.map(c=>`<span><i style="background:${SH[c].c}"></i>${SH[c].n}</span>`).join('')+'<span><i style="background:#8d929a"></i>Untracked</span>';
+})();
+
+// Days by shade, average by weekday
+(function(){
+  const cnt={};ORDER.forEach(c=>cnt[c]=0);tracked.forEach(e=>cnt[e.c]++);
+  const un=past.length-tracked.length,mx=Math.max(1,un,...Object.values(cnt));
+  $('shades').innerHTML=ORDER.map(c=>`<div class="srow"><div class="nm"><i style="background:${SH[c].c}"></i>${SH[c].n}</div><div class="trk"><b style="width:${cnt[c]/mx*100}%;background:${SH[c].c}"></b></div><div class="ct">${cnt[c]}</div></div>`).join('')
+    +`<div class="srow"><div class="nm"><i style="background:#8d929a"></i>Untracked</div><div class="trk"><b style="width:${un/mx*100}%;background:#8d929a"></b></div><div class="ct">${un}</div></div>`;
+  const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  $('wk').innerHTML=names.map((nm,i)=>{const w=tracked.filter(e=>(e.d.getUTCDay()+6)%7===i);
+    if(!w.length)return `<div class="wrow"><div>${nm}</div><div class="dv"></div><div class="tx">no days</div></div>`;
+    const a=w.reduce((s,e)=>s+e.v,0)/w.length,p=Math.min(50,Math.abs(a)/5*50);
+    return `<div class="wrow"><div>${nm}</div><div class="dv"><b style="${a>=0?'left:50%':'right:50%'};width:${p}%;background:${a>=0?'var(--up)':'var(--down)'}"></b></div><div class="tx">${a>=0?'D':'R'} zone ${(Math.abs(a)+1).toFixed(1)} · ${w.length}d</div></div>`}).join('');
+})();
+$('foot').textContent=`Updated ${D.built}. Six war map shades placed on seven zones: greens are discipline zones ${D.zones.G1}, ${D.zones.G2}, ${D.zones.G3}; reds are rest zones ${D.zones.R1}, ${D.zones.R2}, ${D.zones.R3}.`;
+</script></body></html>
