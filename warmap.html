@@ -74,28 +74,39 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 </section>
 <div class="row">
   <section class="card"><h2>War map</h2><div class="months" id="cal"></div><div class="key" id="key"></div></section>
-  <section class="card"><h2>Days by shade</h2><div id="shades"></div><h2>Average by weekday</h2><div id="wk"></div></section>
+  <section class="card"><h2>Days by zone</h2><div id="shades"></div><h2>Average by weekday</h2><div id="wk"></div></section>
 </div>
 <div class="foot" id="foot"></div>
 </main>
 <script>
-const D={"days": {"2026-08-17": "G1", "2026-08-18": "G2", "2026-08-19": "G2", "2026-08-20": "G3", "2026-08-21": "G2", "2026-08-22": "R1", "2026-08-23": "G3", "2026-08-24": "G2", "2026-08-25": "G2", "2026-08-26": "G2", "2026-08-27": "R3", "2026-08-28": "G2", "2026-08-29": "G2", "2026-08-30": "R1", "2026-08-31": "R2", "2026-09-01": "G2", "2026-09-02": "G2", "2026-09-03": "G2", "2026-09-04": "U", "2026-09-05": "U", "2026-09-06": "U", "2026-09-07": "U", "2026-09-08": "R3", "2026-09-09": "U", "2026-09-10": "U", "2026-09-11": "U", "2026-09-12": "U", "2026-09-13": "U", "2026-09-14": "U", "2026-09-15": "U", "2026-09-16": "U", "2026-09-17": "G3", "2026-09-18": "U", "2026-09-19": "U", "2026-09-20": "U", "2026-09-21": "U", "2026-09-22": "U", "2026-09-23": "U", "2026-09-24": "U", "2026-09-25": "U", "2026-09-26": "U", "2026-09-27": "U", "2026-09-28": "G3", "2026-09-29": "G3", "2026-09-30": "R1", "2026-10-01": "G2", "2026-10-02": "G3", "2026-10-03": "G3", "2026-10-04": "G1", "2026-10-05": "G2", "2026-10-06": "G2", "2026-10-07": "G3", "2026-10-08": "G3", "2026-10-09": "R1", "2026-10-10": "G1", "2026-10-11": "G1", "2026-10-12": "R1", "2026-10-13": "R1", "2026-10-14": "G3", "2026-10-15": "G3", "2026-10-16": "R3", "2026-10-17": "G3", "2026-10-18": "R1", "2026-10-19": "G1", "2026-10-20": "G1", "2026-10-21": "G2", "2026-10-22": "R3", "2026-10-23": "G3", "2026-10-24": "R1", "2026-10-25": "R3", "2026-10-26": "G3", "2026-10-27": "G3", "2026-10-28": "G3", "2026-10-29": "U", "2026-10-30": "U", "2026-10-31": "U", "2026-11-01": "U", "2026-11-02": "U", "2026-11-03": "U", "2026-11-04": "R1", "2026-11-05": "G3", "2026-11-06": "G3", "2026-11-07": "U", "2026-11-08": "U", "2026-11-09": "U", "2026-11-10": "G3", "2026-11-11": "U", "2026-11-12": "U", "2026-11-13": "U", "2026-11-14": "U", "2026-11-15": "U", "2026-11-16": "U", "2026-11-17": "U", "2026-11-18": "U", "2026-11-19": "U", "2026-11-20": "U", "2026-11-21": "U", "2026-11-22": "U", "2026-11-23": "U", "2026-11-24": "U", "2026-11-25": "U", "2026-11-26": "U", "2026-11-27": "U", "2026-11-28": "U", "2026-11-29": "U", "2026-11-30": "U", "2026-12-01": "U", "2026-12-02": "U", "2026-12-03": "U", "2026-12-04": "U", "2026-12-05": "U", "2026-12-06": "U", "2026-12-07": "U", "2026-12-08": "U", "2026-12-09": "U", "2026-12-10": "U", "2026-12-11": "U"}, "zones": {"G1": 6, "G2": 4, "G3": 2, "R1": 2, "R2": 4, "R3": 6}, "start": "2026-08-17", "synced": "12 Dec 2026", "today": "2026-12-12", "built": "12 Dec 2026, 21:29"};
-const SH={G1:{c:'#00ff00',n:'Lightest green'},G2:{c:'#00de0c',n:'Middle green'},G3:{c:'#33b500',n:'Dark green'},
-          R1:{c:'#ff0000',n:'Light red'},R2:{c:'#de0000',n:'Middle red'},R3:{c:'#a60000',n:'Dark red'}};
-const ORDER=['G1','G2','G3','R1','R2','R3'];
+const D={"days": {"2026-08-17": "OG1", "2026-08-18": "OG2", "2026-08-19": "OG2", "2026-08-20": "OG3", "2026-08-21": "OG2", "2026-08-22": "OR1", "2026-08-23": "OG3", "2026-08-24": "OG2", "2026-08-25": "OG2", "2026-08-26": "OG2", "2026-08-27": "OR3", "2026-08-28": "OG2", "2026-08-29": "OG2", "2026-08-30": "OR1", "2026-08-31": "OR2", "2026-09-01": "OG2", "2026-09-02": "OG2", "2026-09-03": "OG2", "2026-09-04": "U", "2026-09-05": "U", "2026-09-06": "U", "2026-09-07": "U", "2026-09-08": "OR3", "2026-09-09": "U", "2026-09-10": "U", "2026-09-11": "U", "2026-09-12": "U", "2026-09-13": "U", "2026-09-14": "U", "2026-09-15": "U", "2026-09-16": "U", "2026-09-17": "OG3", "2026-09-18": "U", "2026-09-19": "U", "2026-09-20": "U", "2026-09-21": "U", "2026-09-22": "U", "2026-09-23": "U", "2026-09-24": "U", "2026-09-25": "U", "2026-09-26": "U", "2026-09-27": "U", "2026-09-28": "OG3", "2026-09-29": "OG3", "2026-09-30": "OR1", "2026-10-01": "OG2", "2026-10-02": "OG3", "2026-10-03": "OG3", "2026-10-04": "OG1", "2026-10-05": "OG2", "2026-10-06": "OG2", "2026-10-07": "OG3", "2026-10-08": "OG3", "2026-10-09": "OR1", "2026-10-10": "OG1", "2026-10-11": "OG1", "2026-10-12": "OR1", "2026-10-13": "OR1", "2026-10-14": "OG3", "2026-10-15": "OG3", "2026-10-16": "OR3", "2026-10-17": "OG3", "2026-10-18": "OR1", "2026-10-19": "OG1", "2026-10-20": "OG1", "2026-10-21": "OG2", "2026-10-22": "OR3", "2026-10-23": "OG3", "2026-10-24": "OR1", "2026-10-25": "OR3", "2026-10-26": "OG3", "2026-10-27": "OG3", "2026-10-28": "OG3", "2026-10-29": "U", "2026-10-30": "U", "2026-10-31": "U", "2026-11-01": "U", "2026-11-02": "U", "2026-11-03": "U", "2026-11-04": "OR1", "2026-11-05": "OG3", "2026-11-06": "OG3", "2026-11-07": "U", "2026-11-08": "U", "2026-11-09": "U", "2026-11-10": "OG3", "2026-11-11": "U", "2026-11-12": "U", "2026-11-13": "U", "2026-11-14": "U", "2026-11-15": "U", "2026-11-16": "U", "2026-11-17": "U", "2026-11-18": "U", "2026-11-19": "U", "2026-11-20": "U", "2026-11-21": "U", "2026-11-22": "U", "2026-11-23": "U", "2026-11-24": "U", "2026-11-25": "U", "2026-11-26": "U", "2026-11-27": "U", "2026-11-28": "U", "2026-11-29": "U", "2026-11-30": "U", "2026-12-01": "U", "2026-12-02": "U", "2026-12-03": "U", "2026-12-04": "U", "2026-12-05": "U", "2026-12-06": "U", "2026-12-07": "U", "2026-12-08": "U", "2026-12-09": "U", "2026-12-10": "U", "2026-12-11": "U"}, "start": "2026-08-17", "synced": "12 Dec 2026", "today": "2026-12-12", "built": "12 Dec 2026, 21:41"};
+// Twelve shades, one per zone 2-7 on each side: the code is the zone. c = sheet colour, k = text colour on it.
+const SH={D7:{c:'#8cff8c',k:'#06210b',n:'Discipline 7',s:'Lightest green'},D6:{c:'#00ff00',k:'#06210b',n:'Discipline 6',s:'Bright green'},
+          D5:{c:'#00de0c',k:'#06210b',n:'Discipline 5',s:'Green'},D4:{c:'#33b500',k:'#06210b',n:'Discipline 4',s:'Mid green'},
+          D3:{c:'#2a8a00',k:'#fff',n:'Discipline 3',s:'Deep green'},D2:{c:'#1f6100',k:'#fff',n:'Discipline 2',s:'Darkest green'},
+          R2:{c:'#ff7070',k:'#2b0505',n:'Rest 2',s:'Lightest red'},R3:{c:'#ff0000',k:'#fff',n:'Rest 3',s:'Bright red'},
+          R4:{c:'#de0000',k:'#fff',n:'Rest 4',s:'Red'},R5:{c:'#a60000',k:'#fff',n:'Rest 5',s:'Mid red'},
+          R6:{c:'#780000',k:'#fff',n:'Rest 6',s:'Deep red'},R7:{c:'#4d0000',k:'#fff',n:'Rest 7',s:'Darkest red'}};
+const ORDER=['D7','D6','D5','D4','D3','D2','R2','R3','R4','R5','R6','R7'];
+// Days before the twelve shades keep the old three-shade scale: same colours as then, same zones as then (z).
+Object.assign(SH,{OG1:{c:'#00ff00',k:'#06210b',z:'D6',s:'Lightest green (old scale)'},OG2:{c:'#00de0c',k:'#06210b',z:'D4',s:'Middle green (old scale)'},
+  OG3:{c:'#33b500',k:'#06210b',z:'D2',s:'Dark green (old scale)'},OR1:{c:'#ff0000',k:'#fff',z:'R2',s:'Light red (old scale)'},
+  OR2:{c:'#de0000',k:'#fff',z:'R4',s:'Middle red (old scale)'},OR3:{c:'#a60000',k:'#fff',z:'R6',s:'Dark red (old scale)'}});
+for(const c in SH)if(SH[c].z)SH[c].n=SH[SH[c].z].n;
+const zc=c=>SH[c].z||c;
 const $=id=>document.getElementById(id);
 const pd=s=>new Date(s+'T00:00:00Z'), iso=d=>d.toISOString().slice(0,10), addD=(d,n)=>new Date(d.getTime()+n*864e5);
 const fmt=(d,o)=>d.toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o));
-const val=c=>(c[0]==='G'?1:-1)*((D.zones[c]||1)-1);
+const val=c=>(zc(c)[0]==='D'?1:-1)*(+zc(c)[1]-1);
 const zoneTxt=v=>{const z=Math.abs(v)+1,t=Number.isInteger(z)?z:z.toFixed(1);return Math.abs(v)<.05?'Balanced · zone 1':(v>0?'Discipline':'Rest')+' · zone '+t};
 const sideCol=v=>v>0?'var(--up)':v<0?'var(--down)':'var(--ink)';
 
 // One entry per day from the first tracked day to today
 const start=pd(D.start||D.today), today=pd(D.today), all=[];
-for(let d=start;d<=today;d=addD(d,1)){const k=iso(d),c=D.days[k],tr=c&&c!=='U';all.push({k,d,c:tr?c:null,v:tr?val(c):null,a:null})}
+for(let d=start;d<=today;d=addD(d,1)){const k=iso(d),c=D.days[k],tr=c&&c!=='U';all.push({k,d,c:tr&&SH[c]?c:null,v:tr&&SH[c]?val(c):null,a:null})}
 all.forEach((e,i)=>{if(e.v==null)return;const w=all.slice(Math.max(0,i-6),i+1).filter(x=>x.v!=null);if(w.length>=3)e.a=w.reduce((s,x)=>s+x.v,0)/w.length});
 const past=all.filter(e=>e.k<D.today||e.c), tracked=all.filter(e=>e.c);
-const greens=tracked.filter(e=>e.c[0]==='G').length, reds=tracked.length-greens;
+const greens=tracked.filter(e=>e.v>0).length, reds=tracked.length-greens;
 const mean=tracked.length?tracked.reduce((s,e)=>s+e.v,0)/tracked.length:0;
 const last=tracked[tracked.length-1];
 
@@ -160,7 +171,7 @@ function draw(){
   const move=ev=>{const b=hit.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-b.left)/b.width*n))),e=days[i];
     guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.style.display='';
     let h=`<div class="d">${fmt(e.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div>`;
-    if(e.c)h+=`<div class="n" style="color:${sideCol(e.v)}">${zoneTxt(e.v)}</div><div class="s"><i style="background:${SH[e.c].c}"></i>${SH[e.c].n}</div>`;
+    if(e.c)h+=`<div class="n" style="color:${sideCol(e.v)}">${zoneTxt(e.v)}</div><div class="s"><i style="background:${SH[e.c].c}"></i>${SH[e.c].s}</div>`;
     else h+=`<div class="s">${e.k>=D.today?'Not logged yet':'Untracked'}</div>`;
     if(e.a!=null)h+=`<div class="s"><i style="background:#3ea6ff;height:3px"></i>7-day average: ${zoneTxt(Math.round(e.a*10)/10).toLowerCase()}</div>`;
     tip.innerHTML=h;tip.style.display='block';
@@ -187,7 +198,7 @@ controls();draw();
     for(let d=1;d<=dim;d++){const k=iso(new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth(),d))),c=D.days[k];
       let cls='cell',sty='',tt='Not logged';
       if(c==='U'){cls+=' u';tt='Untracked'}
-      else if(c&&SH[c]){sty=`background:${SH[c].c};color:${c[0]==='G'?'#06210b':'#fff'}`;tt=SH[c].n+' · '+zoneTxt(val(c)).toLowerCase()}
+      else if(c&&SH[c]){sty=`background:${SH[c].c};color:${SH[c].k}`;tt=SH[c].n+' · '+SH[c].s.toLowerCase()}
       else if(k>D.today){cls+=' fut';tt=''}else cls+=' none';
       if(k===D.today)cls+=' today';
       h+=`<div class="${cls}" style="${sty}" title="${tt}">${d}</div>`}
@@ -198,7 +209,7 @@ controls();draw();
 
 // Days by shade, average by weekday
 (function(){
-  const cnt={};ORDER.forEach(c=>cnt[c]=0);tracked.forEach(e=>cnt[e.c]++);
+  const cnt={};ORDER.forEach(c=>cnt[c]=0);tracked.forEach(e=>cnt[zc(e.c)]++);
   const un=past.length-tracked.length,mx=Math.max(1,un,...Object.values(cnt));
   $('shades').innerHTML=ORDER.map(c=>`<div class="srow"><div class="nm"><i style="background:${SH[c].c}"></i>${SH[c].n}</div><div class="trk"><b style="width:${cnt[c]/mx*100}%;background:${SH[c].c}"></b></div><div class="ct">${cnt[c]}</div></div>`).join('')
     +`<div class="srow"><div class="nm"><i style="background:#8d929a"></i>Untracked</div><div class="trk"><b style="width:${un/mx*100}%;background:#8d929a"></b></div><div class="ct">${un}</div></div>`;
@@ -208,5 +219,5 @@ controls();draw();
     const a=w.reduce((s,e)=>s+e.v,0)/w.length,p=Math.min(50,Math.abs(a)/5*50);
     return `<div class="wrow"><div>${nm}</div><div class="dv"><b style="${a>=0?'left:50%':'right:50%'};width:${p}%;background:${a>=0?'var(--up)':'var(--down)'}"></b></div><div class="tx">${a>=0?'D':'R'} zone ${(Math.abs(a)+1).toFixed(1)} · ${w.length}d</div></div>`}).join('');
 })();
-$('foot').textContent=`Updated ${D.built}. Six war map shades placed on seven zones: greens are discipline zones ${D.zones.G1}, ${D.zones.G2}, ${D.zones.G3}; reds are rest zones ${D.zones.R1}, ${D.zones.R2}, ${D.zones.R3}.`;
+$('foot').textContent=`Updated ${D.built}. Twelve shades, one per zone: six greens for discipline zones 7 to 2 (lightest is highest), six reds for rest zones 2 to 7 (darkest is deepest). Days before 12 Dec 2026 keep the earlier three-shade scale.`;
 </script></body></html>
